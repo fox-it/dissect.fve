@@ -9,7 +9,7 @@ class _c_bde(__cs__.cstruct):
         InformationOffset: __cs__.Array[_c_bde.uint64]
         @overload
         def __init__(
-            self, Guid: __cs__.CharArray | None = ..., InformationOffset: __cs__.Array[_c_bde.uint64] | None = ...
+            self, /, Guid: __cs__.CharArray | None = ..., InformationOffset: __cs__.Array[_c_bde.uint64] | None = ...
         ): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
@@ -22,6 +22,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Guid: __cs__.CharArray | None = ...,
             InformationOffset: __cs__.Array[_c_bde.uint64] | None = ...,
             EowOffset: __cs__.Array[_c_bde.uint64] | None = ...,
@@ -46,6 +47,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             BytesPerSector: _c_bde.uint16 | None = ...,
             SectorsPerCluster: _c_bde.uint8 | None = ...,
             ReservedSectors: _c_bde.uint16 | None = ...,
@@ -79,6 +81,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Jump: __cs__.CharArray | None = ...,
             Oem: __cs__.CharArray | None = ...,
             Bpb: _c_bde._BIOS_PARAMETER_BLOCK | None = ...,
@@ -178,6 +181,18 @@ class _c_bde(__cs__.cstruct):
         SIMPLE_LARGE = ...
         BACKUP_INFO = ...
 
+    class FVE_BACKUP_METHOD(__cs__.Enum):
+        ACTIVE_DIRECTORY = ...
+        ONE_DRIVE = ...
+        UNKNOWN_3 = ...
+        AZURE_ACTIVE_DIRECTORY = ...
+        UNKNOWN_5 = ...
+        UNKNOWN_6 = ...
+        UNKNOWN_7 = ...
+        FILE = ...
+        UNKNOWN_9 = ...
+        PRINTED = ...
+
     class _FVE_INFORMATION(__cs__.Structure):
         Signature: __cs__.CharArray
         HeaderSize: _c_bde.uint16
@@ -193,6 +208,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Signature: __cs__.CharArray | None = ...,
             HeaderSize: _c_bde.uint16 | None = ...,
             Version: _c_bde.uint16 | None = ...,
@@ -222,6 +238,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Size: _c_bde.uint32 | None = ...,
             Version: _c_bde.uint32 | None = ...,
             StartOffset: _c_bde.uint32 | None = ...,
@@ -244,6 +261,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Size: _c_bde.uint16 | None = ...,
             Role: _c_bde.uint16 | None = ...,
             Type: _c_bde.uint16 | None = ...,
@@ -260,6 +278,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Size: _c_bde.uint16 | None = ...,
             Version: _c_bde.uint16 | None = ...,
             Crc32: _c_bde.uint32 | None = ...,
@@ -271,7 +290,7 @@ class _c_bde(__cs__.cstruct):
     class _FVE_DATUM_SIMPLE(__cs__.Structure):
         Data: _c_bde.uint32
         @overload
-        def __init__(self, Data: _c_bde.uint32 | None = ...): ...
+        def __init__(self, /, Data: _c_bde.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -279,7 +298,7 @@ class _c_bde(__cs__.cstruct):
     class _FVE_DATUM_SIMPLE_LARGE(__cs__.Structure):
         Data: _c_bde.uint64
         @overload
-        def __init__(self, Data: _c_bde.uint64 | None = ...): ...
+        def __init__(self, /, Data: _c_bde.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -287,7 +306,7 @@ class _c_bde(__cs__.cstruct):
     class _FVE_DATUM_GUID(__cs__.Structure):
         Guid: __cs__.CharArray
         @overload
-        def __init__(self, Guid: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, Guid: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -296,14 +315,14 @@ class _c_bde(__cs__.cstruct):
         KeyType: _c_bde.uint16
         KeyFlags: _c_bde.uint16
         @overload
-        def __init__(self, KeyType: _c_bde.uint16 | None = ..., KeyFlags: _c_bde.uint16 | None = ...): ...
+        def __init__(self, /, KeyType: _c_bde.uint16 | None = ..., KeyFlags: _c_bde.uint16 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     FVE_DATUM_KEY: TypeAlias = _FVE_DATUM_KEY
     class _FVE_DATUM_UNICODE(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -315,6 +334,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             KeyType: _c_bde.uint16 | None = ...,
             KeyFlags: _c_bde.uint16 | None = ...,
             Salt: __cs__.CharArray | None = ...,
@@ -330,6 +350,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             h: _c_bde._FVE_DATUM | None = ...,
             KeyType: _c_bde.uint16 | None = ...,
             KeyFlags: _c_bde.uint16 | None = ...,
@@ -342,7 +363,7 @@ class _c_bde(__cs__.cstruct):
         DateTime: _c_bde.uint64
         Counter: _c_bde.uint32
         @overload
-        def __init__(self, DateTime: _c_bde.uint64 | None = ..., Counter: _c_bde.uint32 | None = ...): ...
+        def __init__(self, /, DateTime: _c_bde.uint64 | None = ..., Counter: _c_bde.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -351,7 +372,7 @@ class _c_bde(__cs__.cstruct):
         Nonce: _c_bde._FVE_NONCE
         MAC: __cs__.CharArray
         @overload
-        def __init__(self, Nonce: _c_bde._FVE_NONCE | None = ..., MAC: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, Nonce: _c_bde._FVE_NONCE | None = ..., MAC: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -359,7 +380,7 @@ class _c_bde(__cs__.cstruct):
     class _FVE_DATUM_TPM_ENC_BLOB(__cs__.Structure):
         PcrBitmap: _c_bde.uint32
         @overload
-        def __init__(self, PcrBitmap: _c_bde.uint32 | None = ...): ...
+        def __init__(self, /, PcrBitmap: _c_bde.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -372,6 +393,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             EntryType: _c_bde.uint16 | None = ...,
             EntryPolicy: _c_bde.uint16 | None = ...,
             BcdType: _c_bde.uint32 | None = ...,
@@ -383,7 +405,7 @@ class _c_bde(__cs__.cstruct):
     FVE_DATUM_VALIDATION_ENTRY: TypeAlias = _FVE_DATUM_VALIDATION_ENTRY
     class _FVE_DATUM_VALIDATION_INFO(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -396,6 +418,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Identifier: __cs__.CharArray | None = ...,
             DateTime: _c_bde.uint64 | None = ...,
             VmkHints: _c_bde.uint16 | None = ...,
@@ -409,7 +432,7 @@ class _c_bde(__cs__.cstruct):
         Identifier: __cs__.CharArray
         DateTime: _c_bde.uint64
         @overload
-        def __init__(self, Identifier: __cs__.CharArray | None = ..., DateTime: _c_bde.uint64 | None = ...): ...
+        def __init__(self, /, Identifier: __cs__.CharArray | None = ..., DateTime: _c_bde.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -418,7 +441,7 @@ class _c_bde(__cs__.cstruct):
         UpdateFlags: _c_bde.uint32
         RmwSignature: __cs__.CharArray
         @overload
-        def __init__(self, UpdateFlags: _c_bde.uint32 | None = ..., RmwSignature: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, UpdateFlags: _c_bde.uint32 | None = ..., RmwSignature: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -432,6 +455,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             ErrorCode: _c_bde.uint32 | None = ...,
             Status: _c_bde.int32 | None = ...,
             VolumeId: __cs__.CharArray | None = ...,
@@ -444,21 +468,21 @@ class _c_bde(__cs__.cstruct):
     FVE_DATUM_ERROR_LOG: TypeAlias = _FVE_DATUM_ERROR_LOG
     class _FVE_DATUM_ASYM_ENC_BLOB(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     FVE_DATUM_ASYM_ENC_BLOB: TypeAlias = _FVE_DATUM_ASYM_ENC_BLOB
     class _FVE_DATUM_EXPORTED_PUBLIC_KEY(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     FVE_DATUM_EXPORTED_PUBLIC_KEY: TypeAlias = _FVE_DATUM_EXPORTED_PUBLIC_KEY
     class _FVE_DATUM_PUBLIC_KEY_INFO(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -468,7 +492,10 @@ class _c_bde(__cs__.cstruct):
         VirtualizedBlockSize: _c_bde.uint64
         @overload
         def __init__(
-            self, VirtualizedBlockOffset: _c_bde.uint64 | None = ..., VirtualizedBlockSize: _c_bde.uint64 | None = ...
+            self,
+            /,
+            VirtualizedBlockOffset: _c_bde.uint64 | None = ...,
+            VirtualizedBlockSize: _c_bde.uint64 | None = ...,
         ): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
@@ -477,7 +504,7 @@ class _c_bde(__cs__.cstruct):
     class _FVE_DATUM_CONCAT_HASH_KEY(__cs__.Structure):
         ConcatHashBuffer: __cs__.CharArray
         @overload
-        def __init__(self, ConcatHashBuffer: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, ConcatHashBuffer: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -485,14 +512,15 @@ class _c_bde(__cs__.cstruct):
     class _FVE_DATUM_BACKUP_INFO(__cs__.Structure):
         CreateDateTime: _c_bde.uint64
         BackupDateTime: _c_bde.uint64
-        Type: _c_bde.uint16
+        Type: _c_bde.FVE_BACKUP_METHOD
         Flags: _c_bde.uint16
         @overload
         def __init__(
             self,
+            /,
             CreateDateTime: _c_bde.uint64 | None = ...,
             BackupDateTime: _c_bde.uint64 | None = ...,
-            Type: _c_bde.uint16 | None = ...,
+            Type: _c_bde.FVE_BACKUP_METHOD | None = ...,
             Flags: _c_bde.uint16 | None = ...,
         ): ...
         @overload
@@ -503,7 +531,7 @@ class _c_bde(__cs__.cstruct):
         Iv: __cs__.CharArray
         Mac: __cs__.CharArray
         @overload
-        def __init__(self, Iv: __cs__.CharArray | None = ..., Mac: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, Iv: __cs__.CharArray | None = ..., Mac: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -523,6 +551,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             StructureVersion: _c_bde.uint16 | None = ...,
             StructureSize: _c_bde.uint16 | None = ...,
             WipeFilesMax: _c_bde.uint32 | None = ...,
@@ -543,6 +572,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             StructureVersion: _c_bde.uint16 | None = ...,
             StructureSize: _c_bde.uint16 | None = ...,
             WipeFilesMax: _c_bde.uint32 | None = ...,
@@ -567,6 +597,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             StructureVersion: _c_bde.uint16 | None = ...,
             StructureSize: _c_bde.uint16 | None = ...,
             WipeFilesMax: _c_bde.uint32 | None = ...,
@@ -601,6 +632,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             StructureVersion: _c_bde.uint16 | None = ...,
             StructureSize: _c_bde.uint16 | None = ...,
             WipeFilesMax: _c_bde.uint32 | None = ...,
@@ -646,6 +678,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             StructureVersion: _c_bde.uint16 | None = ...,
             StructureSize: _c_bde.uint16 | None = ...,
             WipeFilesMax: _c_bde.uint32 | None = ...,
@@ -686,6 +719,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             HeaderSignature: __cs__.CharArray | None = ...,
             HeaderSize: _c_bde.uint16 | None = ...,
             Size: _c_bde.uint16 | None = ...,
@@ -717,6 +751,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             HeaderSignature: __cs__.CharArray | None = ...,
             HeaderSize: _c_bde.uint16 | None = ...,
             Size: _c_bde.uint32 | None = ...,
@@ -743,6 +778,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             HeaderSignature: __cs__.CharArray | None = ...,
             HeaderSize: _c_bde.uint16 | None = ...,
             Size: _c_bde.uint32 | None = ...,
@@ -770,6 +806,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Magic: __cs__.CharArray | None = ...,
             StructureSize: _c_bde.uint16 | None = ...,
             StructureVersion: _c_bde.uint16 | None = ...,
@@ -797,6 +834,7 @@ class _c_bde(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             StructureSize: _c_bde.uint16 | None = ...,
             StructureVersion: _c_bde.uint16 | None = ...,
             Lsn: _c_bde.uint64 | None = ...,

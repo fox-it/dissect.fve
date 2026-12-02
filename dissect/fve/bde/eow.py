@@ -34,7 +34,7 @@ class EowInformation:
 
         _crc32 = self.header.Crc32
         self.header.Crc32 = 0
-        self._valid_checksum = crc32(self.header.dumps()) == _crc32
+        self._valid_checksum = crc32(bytes(self.header)) == _crc32
         self.header.Crc32 = _crc32
 
     def is_valid(self) -> bool:
@@ -79,7 +79,7 @@ class EowBitmap:
         _crc32 = self.header.Crc32
         self.header.Crc32 = 0
         remainder = fh.read(self.header.RecordOffset[0] - self.header.HeaderSize)
-        self._valid_checksum = crc32(self.header.dumps() + remainder) == _crc32
+        self._valid_checksum = crc32(bytes(self.header) + remainder) == _crc32
         self.header.Crc32 = _crc32
 
         self._record_data = fh.read(self.header.Size - self.header.RecordOffset[0])
@@ -158,7 +158,7 @@ class EowBitmapRecord:
         _crc32 = self.header.Crc32
         self.header.Crc32 = 0
         self._data = memoryview(fh.read(self.header.Size - self.header.HeaderSize))
-        self._valid_checksum = crc32(self.header.dumps() + self._data) == _crc32
+        self._valid_checksum = crc32(bytes(self.header) + self._data) == _crc32
         self.header.Crc32 = _crc32
 
     def __repr__(self) -> str:

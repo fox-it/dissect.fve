@@ -22,6 +22,7 @@ class _c_veracrypt(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             version: _c_veracrypt.uint16 | None = ...,
             client_version: _c_veracrypt.uint16 | None = ...,
