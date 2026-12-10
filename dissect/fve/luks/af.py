@@ -40,7 +40,7 @@ def merge(buf: bytes, block_size: int, block_num: int, hash: str) -> bytes:
     if block_size * block_num > len(buf):
         raise ValueError(f"Unexpected input buffer size ({block_size} * {block_num} != {len(buf)})")
 
-    tmp = bytearray(int(block_size))
+    tmp = bytearray(block_size)
     view = memoryview(buf)
 
     for i in range(block_num - 1):
