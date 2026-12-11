@@ -47,6 +47,7 @@ class _c_tpm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             PcrBitmap: _c_tpm.uint32 | None = ...,
             PublicSize: _c_tpm.uint16 | None = ...,
             Public: __cs__.CharArray | None = ...,
