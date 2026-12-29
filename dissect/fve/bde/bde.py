@@ -435,17 +435,18 @@ class BitlockerStream(AlignedStream):
                 bitmap = self._eow_bitmaps[bitmap_idx - 1]
 
                 relative_sector = sector - (bitmap.region_offset // self.sector_size)
-                chunk = (relative_sector * self.sector_size) // self.bde.eow_information.chunk_size
-                chunk_count = -(-count // self._eow_sectors_per_chunk)
+                chunk, chunk_offset = divmod(relative_sector, self._eow_sectors_per_chunk)
+                chunk_count = -(-(chunk_offset + count) // self._eow_sectors_per_chunk)
 
                 for bit_set, bit_count in bitmap.runs(chunk, chunk_count):
                     run_type = BitlockerStream.RUN_ENCRYPTED if bit_set else BitlockerStream.RUN_PLAIN
-                    run_count = min(count, bit_count * self._eow_sectors_per_chunk)
+                    run_count = min(count, bit_count * self._eow_sectors_per_chunk - chunk_offset)
 
                     yield (run_type, sector, run_count)
 
                     sector += run_count
                     count -= run_count
+                    chunk_offset = 0
             else:
                 # The StateOffset determines how much of the volume is encrypted.
                 # In pre-EOW Bitlocker, it's actually used to determine how much of the volume is encrypted
